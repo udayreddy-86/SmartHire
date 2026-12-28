@@ -5,3 +5,4 @@ PyMySQL
 python-dotenv
 Werkzeug
 Flask-WTF
+gunicorn
