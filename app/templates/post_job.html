@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Post a Job | SmartHire</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="job-form-page">
+
+    <header class="dashboard-header">
+
+        <a href="/" class="logo">
+            Smart<span>Hire</span>
+        </a>
+
+        <nav>
+            <a href="{{ url_for('main.dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('main.manage_jobs') }}">Manage Jobs</a>
+            <form method="POST" action="{{ url_for('main.logout') }}" class="logout-form">
+
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <button type="submit" class="logout-btn">
+        Logout
+    </button>
+
+</form>
+        </nav>
+
+    </header>
+
+    <main class="job-form-container">
+
+        <div class="job-form-heading">
+            <p class="dashboard-label">RECRUITER WORKSPACE</p>
+
+            <h1>Post a New Job</h1>
+
+            <p>
+                Create a job listing and connect with talented candidates.
+            </p>
+        </div>
+
+        <div class="job-form-card">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <p class="{{ category }}">{{ message }}</p>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST">
+
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="form-group">
+                    <label for="title">Job Title *</label>
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        placeholder="e.g. Python Developer"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="company">Company Name *</label>
+                    <input
+                        type="text"
+                        id="company"
+                        name="company"
+                        placeholder="Enter company name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Job Location *</label>
+                    <input
+                        type="text"
+                        id="location"
+                        name="location"
+                        placeholder="e.g. Hyderabad or Remote"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="job_type">Employment Type *</label>
+
+                    <select name="job_type" id="job_type" required>
+                        <option value="">Select Job Type</option>
+                        <option value="Full Time">Full Time</option>
+                        <option value="Part Time">Part Time</option>
+                        <option value="Internship">Internship</option>
+                        <option value="Remote">Remote</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="salary">Salary Range</label>
+                    <input
+                        type="text"
+                        id="salary"
+                        name="salary"
+                        placeholder="e.g. 3–5 LPA"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Job Description *</label>
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="6"
+                        placeholder="Describe the job role and responsibilities..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="requirements">Required Skills</label>
+                    <textarea
+                        id="requirements"
+                        name="requirements"
+                        rows="4"
+                        placeholder="e.g. Python, SQL, HTML, CSS..."
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="publish-job-btn">
+                    Publish Job
+                </button>
+
+            </form>
+
+            <a href="{{ url_for('main.dashboard') }}"
+               class="job-form-back">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer class="candidate-dashboard-footer">
+        <p>© 2026 SmartHire. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | SmartHire</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="auth-page login-page">
+
+    <div class="auth-container login-container">
+
+        <a href="/" class="auth-logo">
+            Smart<span>Hire</span>
+        </a>
+
+        <div class="login-heading">
+            <p class="auth-label">WELCOME TO SMARTHIRE</p>
+
+            <h1>Welcome Back!</h1>
+
+            <p class="auth-subtitle">
+                Sign in to access your recruitment workspace.
+            </p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p class="{{ category }}">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="login-form-group">
+
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+
+            </div>
+
+            <div class="login-form-group">
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+            </div>
+
+            <button type="submit" class="login-submit-btn">
+                Sign In →
+            </button>
+
+        </form>
+
+        <div class="login-divider">
+            <span>NEW TO SMARTHIRE?</span>
+        </div>
+
+        <p class="auth-footer">
+            Don't have an account?
+            <a href="{{ url_for('main.register') }}">Create Account</a>
+        </p>
+
+        <a href="/" class="back-home">← Back to Home</a>
+
+    </div>
+
+</body>
+</html>

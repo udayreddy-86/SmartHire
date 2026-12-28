@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Applicants | SmartHire</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="job-applicants-page">
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+
+        <a href="/" class="logo">
+            Smart<span>Hire</span>
+        </a>
+
+        <nav>
+            <a href="{{ url_for('main.dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('main.manage_jobs') }}">Manage Jobs</a>
+            <form method="POST" action="{{ url_for('main.logout') }}" class="logout-form">
+
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <button type="submit" class="logout-btn">
+        Logout
+    </button>
+
+</form>
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="applicants-container">
+
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="applicants-heading">
+
+            <p class="dashboard-label">RECRUITER WORKSPACE</p>
+
+            <h1>Manage Job Applicants</h1>
+
+            <p>
+                Review candidate applications, evaluate qualifications,
+                download resumes, and make recruitment decisions.
+            </p>
+
+        </section>
+
+
+        <!-- JOB SUMMARY -->
+        <section class="applicants-job-card">
+
+            <div class="applicants-job-info">
+
+                <span class="job-card-label">APPLICATIONS FOR</span>
+
+                <h2>{{ job.title }}</h2>
+
+                <p>
+                    {{ job.company }} · {{ job.location }}
+                </p>
+
+            </div>
+
+            <div class="applicants-count-box">
+
+                <span class="applicants-count">
+                    {{ applicants|length }}
+                </span>
+
+                <span>Applicants</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- APPLICANTS SECTION -->
+        <section class="candidate-applications">
+
+
+            <div class="applications-section-heading">
+
+                <div>
+                    <h2>Candidate Applications</h2>
+
+                    <p>
+                        Review candidate information and update application status.
+                    </p>
+                </div>
+
+                <span class="applications-total">
+                    {{ applicants|length }} Applications
+                </span>
+
+            </div>
+
+
+            <!-- APPLICANT CARDS -->
+            <div class="applicants-list">
+
+                {% for application, candidate in applicants %}
+
+                    <article class="applicant-card">
+
+
+                        <!-- CANDIDATE HEADER -->
+                        <div class="applicant-card-header">
+
+                            <div class="candidate-identity">
+
+                                <div class="candidate-avatar">
+                                    {{ candidate.name[0]|upper }}
+                                </div>
+
+                                <div>
+
+                                    <h3>{{ candidate.name }}</h3>
+
+                                    <p class="applicant-email">
+                                        {{ candidate.email }}
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <span class="application-status-badge {{ application.status|lower }}">
+                                {{ application.status }}
+                            </span>
+
+                        </div>
+
+
+                        <!-- APPLICATION DETAILS -->
+                        <div class="applicant-details">
+
+                            <div class="applicant-detail-item">
+
+                                <span>Applied On</span>
+
+                                <p>
+                                    {{ application.applied_at.strftime('%d-%m-%Y') }}
+                                </p>
+
+                            </div>
+
+
+                            <div class="applicant-detail-item">
+
+                                <span>Application ID</span>
+
+                                <p>#{{ application.id }}</p>
+
+                            </div>
+
+
+                            <div class="applicant-detail-item">
+
+                                <span>Candidate</span>
+
+                                <p>{{ candidate.name }}</p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- RESUME SECTION -->
+                        <div class="applicant-resume">
+
+                            {% if candidate.resume %}
+
+                                <div class="resume-information">
+
+                                    <strong>Resume Available</strong>
+
+                                    <p>{{ candidate.resume }}</p>
+
+                                </div>
+
+                                <a href="{{ url_for('main.recruiter_download_resume',
+                                                    application_id=application.id) }}"
+                                   class="download-resume-btn">
+
+                                    Download Resume
+
+                                </a>
+
+                            {% else %}
+
+                                <div class="resume-information">
+
+                                    <strong>Resume Not Available</strong>
+
+                                    <p>This candidate has not uploaded a resume.</p>
+
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- STATUS MANAGEMENT -->
+                        <div class="applicant-status-section">
+
+                            <h4>Recruitment Decision</h4>
+
+                            <div class="status-actions">
+
+
+                                <form method="POST"
+                                      action="{{ url_for('main.update_application',
+                                                         application_id=application.id,
+                                                         status='Shortlisted') }}">
+                                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button type="submit"
+                                            class="shortlist-btn">
+                                        Shortlist
+                                    </button>
+
+                                </form>
+
+
+                                <form method="POST"
+                                      action="{{ url_for('main.update_application',
+                                                         application_id=application.id,
+                                                         status='Rejected') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button type="submit"
+                                            class="reject-btn">
+                                        Reject
+                                    </button>
+
+                                </form>
+
+
+                                <form method="POST"
+                                      action="{{ url_for('main.update_application',
+                                                         application_id=application.id,
+                                                         status='Selected') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button type="submit"
+                                            class="select-btn">
+                                        Select
+                                    </button>
+
+                                </form>
+
+
+                            </div>
+
+                        </div>
+
+
+                    </article>
+
+                {% else %}
+
+
+                    <!-- EMPTY STATE -->
+                    <div class="applicants-empty-state">
+
+                        <div class="applicants-empty-icon">
+                            👥
+                        </div>
+
+                        <h3>No Applications Yet</h3>
+
+                        <p>
+                            No candidates have applied for this job yet.
+                            Applications will appear here when candidates apply.
+                        </p>
+
+                        <a href="{{ url_for('main.manage_jobs') }}">
+                            Back to Manage Jobs
+                        </a>
+
+                    </div>
+
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- NAVIGATION -->
+        <div class="applicants-navigation">
+
+            <a href="{{ url_for('main.manage_jobs') }}">
+                ← Back to Manage Jobs
+            </a>
+
+            <a href="{{ url_for('main.dashboard') }}">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="candidate-dashboard-footer">
+
+        <p>© 2026 SmartHire. All rights reserved.</p>
+
+    </footer>
+
+</body>
+</html>

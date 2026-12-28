@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Candidate Dashboard | SmartHire</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="candidate-dashboard-page">
+
+    <!-- Header -->
+    <header class="dashboard-header">
+
+        <a href="/" class="logo">
+            Smart<span>Hire</span>
+        </a>
+
+        <nav>
+            <a href="{{ url_for('main.jobs') }}">Browse Jobs</a>
+            <a href="{{ url_for('main.my_applications') }}">My Applications</a>
+            <a href="{{ url_for('main.profile') }}">My Profile</a>
+            <form method="POST" action="{{ url_for('main.logout') }}" class="logout-form">
+
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <button type="submit" class="logout-btn">
+        Logout
+    </button>
+
+</form>
+        </nav>
+
+    </header>
+
+    <!-- Welcome Section -->
+    <main class="candidate-dashboard-container">
+
+        <section class="dashboard-welcome">
+
+            <div>
+                <p class="dashboard-label">CANDIDATE WORKSPACE</p>
+
+                <h1>Welcome, {{ current_user.name }}!</h1>
+
+                <p>
+                    Manage your profile, explore opportunities and track
+                    your job applications in one place.
+                </p>
+            </div>
+
+            <a href="{{ url_for('main.jobs') }}" class="btn">
+                Explore Jobs →
+            </a>
+
+        </section>
+
+        <!-- Profile Summary -->
+        <section class="candidate-profile-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Profile</h2>
+                    <p>Your professional information</p>
+                </div>
+
+                <a href="{{ url_for('main.profile') }}" class="btn">
+                    Edit Profile
+                </a>
+            </div>
+
+            <div class="profile-details">
+
+                <div>
+                    <span>Full Name</span>
+                    <p>{{ user.name }}</p>
+                </div>
+
+                <div>
+                    <span>Email Address</span>
+                    <p>{{ user.email }}</p>
+                </div>
+
+                <div>
+                    <span>Phone</span>
+                    <p>{{ user.phone or 'Not added' }}</p>
+                </div>
+
+                <div>
+                    <span>Location</span>
+                    <p>{{ user.location or 'Not added' }}</p>
+                </div>
+
+                <div>
+                    <span>Skills</span>
+                    <p>{{ user.skills or 'Not added' }}</p>
+                </div>
+
+                <div>
+                    <span>Resume</span>
+                    <p>{{ 'Uploaded' if user.resume else 'Not uploaded' }}</p>
+                </div>
+
+            </div>
+
+            <div class="profile-summary-text">
+                <span>Professional Summary</span>
+                <p>{{ user.bio or 'Add your professional summary.' }}</p>
+            </div>
+
+        </section>
+
+        <!-- Dashboard Actions -->
+        <section class="dashboard-actions">
+
+            <h2>Quick Access</h2>
+
+            <p>Choose what you want to do next.</p>
+
+            <div class="dashboard-cards">
+
+                <a href="{{ url_for('main.jobs') }}"
+                   class="dashboard-card-link">
+
+                    <div class="card">
+                        <div class="dashboard-icon">💼</div>
+                        <h3>Browse Jobs</h3>
+                        <p>
+                            Discover job opportunities matching your skills
+                            and interests.
+                        </p>
+                        <span>Explore Opportunities →</span>
+                    </div>
+
+                </a>
+
+                <a href="{{ url_for('main.my_applications') }}"
+                   class="dashboard-card-link">
+
+                    <div class="card">
+                        <div class="dashboard-icon">📋</div>
+                        <h3>My Applications</h3>
+                        <p>
+                            Monitor your applications and check recruitment
+                            progress.
+                        </p>
+                        <span>Track Applications →</span>
+                    </div>
+
+                </a>
+
+                <a href="{{ url_for('main.profile') }}"
+                   class="dashboard-card-link">
+
+                    <div class="card">
+                        <div class="dashboard-icon">👤</div>
+                        <h3>My Profile</h3>
+                        <p>
+                            Update your personal details, skills and resume.
+                        </p>
+                        <span>Manage Profile →</span>
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="candidate-dashboard-footer">
+        <p>© 2026 SmartHire. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

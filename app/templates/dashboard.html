@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | SmartHire</title>
+</head>
+
+<body>
+
+    <h1>Welcome, {{ user.name }}!</h1>
+
+    <h3>Account Type: {{ user.role }}</h3>
+
+    <p>Email: {{ user.email }}</p>
+
+   <form method="POST" action="{{ url_for('main.logout') }}" class="logout-form">
+
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <button type="submit" class="logout-btn">
+        Logout
+    </button>
+
+</form>
+
+</body>
+</html>

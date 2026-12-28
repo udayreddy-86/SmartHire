@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Browse Jobs | SmartHire</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="jobs-page">
+
+    <!-- HEADER -->
+    <header class="jobs-header">
+
+        <div class="jobs-nav-container">
+
+            <a href="{{ url_for('main.dashboard') }}" class="jobs-logo">
+                SmartHire
+            </a>
+
+            <nav class="jobs-navigation">
+
+                <a href="{{ url_for('main.dashboard') }}">Dashboard</a>
+
+                <a href="{{ url_for('main.my_applications') }}">
+                    My Applications
+                </a>
+
+                <a href="{{ url_for('main.profile') }}">
+                    My Profile
+                </a>
+
+                <form method="POST" action="{{ url_for('main.logout') }}" class="logout-form">
+
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <button type="submit" class="logout-btn">
+        Logout
+    </button>
+
+</form>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- PAGE INTRODUCTION -->
+    <section class="jobs-hero">
+
+        <div class="jobs-hero-content">
+
+            <span class="jobs-hero-badge">
+                Find Your Future
+            </span>
+
+            <h1>Explore Job Opportunities</h1>
+
+            <p>
+                Discover opportunities, connect with employers,
+                and take the next step in your career with SmartHire.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="jobs-main-container">
+
+
+        <!-- SEARCH AND FILTER SECTION -->
+        <section class="jobs-search-section">
+
+            <div class="jobs-section-heading">
+
+                <h2>Find Your Perfect Job</h2>
+
+                <p>
+                    Search opportunities using job title, company,
+                    location, or employment type.
+                </p>
+
+            </div>
+
+
+            <form method="GET"
+                  action="{{ url_for('main.jobs') }}"
+                  class="jobs-search-form">
+
+
+                <div class="jobs-filter-grid">
+
+                    <div class="jobs-filter-group">
+
+                        <label for="search">Job Title</label>
+
+                        <input
+                            type="text"
+                            id="search"
+                            name="search"
+                            placeholder="e.g. Python Developer"
+                            value="{{ search }}"
+                        >
+
+                    </div>
+
+
+                    <div class="jobs-filter-group">
+
+                        <label for="company">Company</label>
+
+                        <input
+                            type="text"
+                            id="company"
+                            name="company"
+                            placeholder="Company name"
+                            value="{{ company }}"
+                        >
+
+                    </div>
+
+
+                    <div class="jobs-filter-group">
+
+                        <label for="location">Location</label>
+
+                        <input
+                            type="text"
+                            id="location"
+                            name="location"
+                            placeholder="e.g. Hyderabad"
+                            value="{{ location }}"
+                        >
+
+                    </div>
+
+
+                    <div class="jobs-filter-group">
+
+                        <label for="job_type">Employment Type</label>
+
+                        <select id="job_type" name="job_type">
+
+                            <option value="">All Job Types</option>
+
+                            <option value="Full Time"
+                                {% if job_type == "Full Time" %}selected{% endif %}>
+                                Full Time
+                            </option>
+
+                            <option value="Part Time"
+                                {% if job_type == "Part Time" %}selected{% endif %}>
+                                Part Time
+                            </option>
+
+                            <option value="Internship"
+                                {% if job_type == "Internship" %}selected{% endif %}>
+                                Internship
+                            </option>
+
+                            <option value="Contract"
+                                {% if job_type == "Contract" %}selected{% endif %}>
+                                Contract
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="jobs-search-actions">
+
+                    <button type="submit" class="jobs-search-btn">
+                        Search Jobs
+                    </button>
+
+                    <a href="{{ url_for('main.jobs') }}"
+                       class="jobs-clear-btn">
+                        Clear Filters
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- JOB RESULTS SECTION -->
+        <section class="jobs-results-section">
+
+
+            <div class="jobs-results-heading">
+
+                <div>
+                    <h2>Available Opportunities</h2>
+
+                    <p>
+                        Explore jobs that match your interests.
+                    </p>
+                </div>
+
+                <div class="jobs-results-count">
+                    <span>{{ jobs|length }}</span>
+                    Matching Jobs
+                </div>
+
+            </div>
+
+
+            <!-- JOB CARDS -->
+            <div class="jobs-container">
+
+                {% for job in jobs %}
+
+                    <article class="job-listing-card">
+
+
+                        <div class="job-card-top">
+
+                            <div class="job-company-info">
+
+                                <h3>{{ job.title }}</h3>
+
+                                <p class="job-company-name">
+                                    {{ job.company }}
+                                </p>
+
+                            </div>
+
+                            <span class="job-type-badge {{ job.job_type|lower|replace(' ', '-') }}">
+                                {{ job.job_type }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="job-card-details">
+
+                            <div class="job-detail-item">
+
+                                <span class="job-detail-label">
+                                    Location
+                                </span>
+
+                                <p>{{ job.location }}</p>
+
+                            </div>
+
+
+                            <div class="job-detail-item">
+
+                                <span class="job-detail-label">
+                                    Salary
+                                </span>
+
+                                <p>
+                                    {{ job.salary or "Not specified" }}
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="job-description">
+
+                            <h4>Job Description</h4>
+
+                            <p>{{ job.description }}</p>
+
+                        </div>
+
+
+                        <div class="job-requirements">
+
+                            <h4>Requirements</h4>
+
+                            <p>
+                                {{ job.requirements or "Not specified" }}
+                            </p>
+
+                        </div>
+
+
+                        <!-- APPLY BUTTON -->
+                        {% if current_user.is_authenticated
+                              and current_user.role == "candidate" %}
+
+                            <div class="job-card-actions">
+
+                                <form method="POST"
+      action="{{ url_for('main.apply_job', job_id=job.id) }}">
+
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                    <button type="submit"
+                                            class="job-apply-btn">
+                                        Apply Now
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        {% endif %}
+
+
+                    </article>
+
+                {% else %}
+
+
+                    <!-- EMPTY STATE -->
+                    <div class="jobs-empty-state">
+
+                        <div class="empty-state-icon">
+                            🔍
+                        </div>
+
+                        <h3>No Matching Jobs Found</h3>
+
+                        <p>
+                            We couldn't find jobs matching your search.
+                            Try changing your filters or explore all
+                            available opportunities.
+                        </p>
+
+                        <a href="{{ url_for('main.jobs') }}"
+                           class="jobs-search-btn">
+                            View All Jobs
+                        </a>
+
+                    </div>
+
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- BACK TO DASHBOARD -->
+        <div class="jobs-back-navigation">
+
+            <a href="{{ url_for('main.dashboard') }}">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="jobs-footer">
+
+        <p>
+            © 2026 SmartHire. All rights reserved.
+        </p>
+
+        <p>
+            Connecting Talent with Opportunity.
+        </p>
+
+    </footer>
+
+</body>
+</html>

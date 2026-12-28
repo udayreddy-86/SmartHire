@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recruiter Dashboard | SmartHire</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="recruiter-dashboard-page">
+
+    <!-- Header -->
+    <header class="dashboard-header">
+
+        <a href="/" class="logo">
+            Smart<span>Hire</span>
+        </a>
+
+        <nav>
+            <a href="{{ url_for('main.post_job') }}">Post a Job</a>
+            <a href="{{ url_for('main.manage_jobs') }}">Manage Jobs</a>
+            <form method="POST" action="{{ url_for('main.logout') }}" class="logout-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="logout-btn">Logout</button>
+</form>
+        </nav>
+
+    </header>
+
+    <main class="recruiter-dashboard-container">
+
+        <!-- Welcome Section -->
+        <section class="recruiter-welcome">
+
+            <div>
+                <p class="dashboard-label">RECRUITER WORKSPACE</p>
+
+                <h1>Welcome, {{ current_user.name }}!</h1>
+
+                <p>
+                    Manage your job postings, monitor recruitment
+                    performance and discover talented candidates.
+                </p>
+
+                <span class="recruiter-email">
+                    {{ user.email }}
+                </span>
+            </div>
+
+            <a href="{{ url_for('main.post_job') }}" class="btn">
+                + Post New Job
+            </a>
+
+        </section>
+
+        <!-- Recruitment Statistics -->
+        <section class="recruiter-statistics">
+
+            <h2>Recruitment Overview</h2>
+
+            <p>Track your recruitment activity at a glance.</p>
+
+            <div class="dashboard-stats">
+
+                <div class="stat-card">
+                    <span>Total Jobs Posted</span>
+                    <h2>{{ total_jobs }}</h2>
+                    <p>All job postings</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>Active Jobs</span>
+                    <h2>{{ active_jobs }}</h2>
+                    <p>Currently accepting applications</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>Inactive Jobs</span>
+                    <h2>{{ inactive_jobs }}</h2>
+                    <p>Currently closed postings</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>Total Applicants</span>
+                    <h2>{{ total_applicants }}</h2>
+                    <p>Applications received</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>Shortlisted Candidates</span>
+                    <h2>{{ shortlisted_candidates }}</h2>
+                    <p>Potential candidates</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="recruiter-actions">
+
+            <h2>Quick Actions</h2>
+
+            <p>Manage your recruitment activities.</p>
+
+            <div class="dashboard-cards">
+
+                <a href="{{ url_for('main.post_job') }}"
+                   class="dashboard-card-link">
+
+                    <div class="card">
+                        <div class="dashboard-icon">➕</div>
+                        <h3>Post a Job</h3>
+                        <p>
+                            Create and publish new job opportunities
+                            to attract qualified candidates.
+                        </p>
+                        <span>Create Job Posting →</span>
+                    </div>
+
+                </a>
+
+                <a href="{{ url_for('main.manage_jobs') }}"
+                   class="dashboard-card-link">
+
+                    <div class="card">
+                        <div class="dashboard-icon">📁</div>
+                        <h3>Manage Jobs</h3>
+                        <p>
+                            Edit, activate, deactivate or delete
+                            your existing job postings.
+                        </p>
+                        <span>Manage Postings →</span>
+                    </div>
+
+                </a>
+
+                <a href="{{ url_for('main.manage_jobs') }}"
+                   class="dashboard-card-link">
+
+                    <div class="card">
+                        <div class="dashboard-icon">👥</div>
+                        <h3>Applicants</h3>
+                        <p>
+                            Review candidate applications and
+                            manage recruitment decisions.
+                        </p>
+                        <span>Review Applicants →</span>
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="recruiter-dashboard-footer">
+        <p>© 2026 SmartHire. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | SmartHire</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <h1>My Professional Profile</h1>
+
+    <div class="auth-container">
+
+        <h2>Update Your Profile</h2>
+        <div class="profile-completion">
+
+    <h3>Profile Completion: {{ profile_completion }}%</h3>
+
+    <div class="progress-bar">
+        <div class="progress-fill"
+             style="width: {{ profile_completion }}%;">
+        </div>
+    </div>
+
+</div>
+
+       <form method="POST" enctype="multipart/form-data">
+
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label>Full Name</label>
+            <input
+                type="text"
+                name="name"
+                value="{{ user.name }}"
+                required
+            >
+
+            <label>Email Address</label>
+            <input
+                type="email"
+                name="email"
+                value="{{ user.email }}"
+                required
+            >
+
+            <label>Phone Number</label>
+            <input
+                type="tel"
+                name="phone"
+                value="{{ user.phone or '' }}"
+                placeholder="Enter phone number"
+            >
+
+            <label>Location</label>
+            <input
+                type="text"
+                name="location"
+                value="{{ user.location or '' }}"
+                placeholder="Enter your location"
+            >
+
+            <label>Technical Skills</label>
+            <textarea
+                name="skills"
+                rows="3"
+                placeholder="Python, JavaScript, HTML, CSS, SQL"
+            >{{ user.skills or '' }}</textarea>
+
+            <label>Professional Summary</label>
+            <textarea
+                name="bio"
+                rows="5"
+                placeholder="Write a short professional introduction"
+            >{{ user.bio or '' }}</textarea>
+            <!-- Resume Upload -->
+
+<label>Upload Resume (PDF)</label>
+
+<input
+    type="file"
+    name="resume"
+    accept=".pdf,application/pdf"
+>
+
+{% if user.resume %}
+    <div class="resume-info">
+        <p><strong>Uploaded Resume:</strong> {{ user.resume }}</p>
+        <p>Resume uploaded successfully!</p>
+        <a href="{{ url_for('main.download_resume') }}" class="btn">
+    Download Resume
+</a>
+    </div>
+{% else %}
+    <p>No resume uploaded yet.</p>
+{% endif %}
+
+            <button type="submit">Save Profile</button>
+
+        </form>
+
+        <br>
+
+        <a href="{{ url_for('main.dashboard') }}">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+</html>

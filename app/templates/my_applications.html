@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Applications | SmartHire</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="my-applications-page">
+
+    <header class="dashboard-header">
+
+        <a href="/" class="logo">
+            Smart<span>Hire</span>
+        </a>
+
+        <nav>
+            <a href="{{ url_for('main.dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('main.jobs') }}">Browse Jobs</a>
+            <a href="{{ url_for('main.profile') }}">My Profile</a>
+            <form method="POST" action="{{ url_for('main.logout') }}" class="logout-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <button type="submit" class="logout-btn">
+        Logout
+    </button>
+</form>
+        </nav>
+
+    </header>
+
+    <main class="my-applications-container">
+
+        <section class="my-applications-heading">
+
+            <p class="dashboard-label">CANDIDATE WORKSPACE</p>
+
+            <h1>My Applications</h1>
+
+            <p>
+                Track your job applications and monitor your recruitment progress.
+            </p>
+
+        </section>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p class="{{ category }}">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <section class="application-tracking-section">
+
+            <div class="application-section-heading">
+                <h2>Application History</h2>
+                <span>{{ applications|length }} Applications</span>
+            </div>
+
+            {% for item in applications %}
+
+                <div class="my-application-card">
+
+                    <div class="my-application-header">
+
+                        <div>
+                            <h3>{{ item.job.title }}</h3>
+                            <p class="application-company">
+                                {{ item.job.company }}
+                            </p>
+                        </div>
+
+                        <span class="status-badge {{ item.application.status|lower }}">
+                            {{ item.application.status }}
+                        </span>
+
+                    </div>
+
+                    <div class="my-application-details">
+
+                        <div>
+                            <span>Location</span>
+                            <p>{{ item.job.location }}</p>
+                        </div>
+
+                        <div>
+                            <span>Job Type</span>
+                            <p>{{ item.job.job_type }}</p>
+                        </div>
+
+                        <div>
+                            <span>Applied On</span>
+                            <p>
+                                {{ item.application.applied_at.strftime('%d-%m-%Y') }}
+                            </p>
+                        </div>
+
+                        <div>
+                            <span>Application ID</span>
+                            <p>#{{ item.application.id }}</p>
+                        </div>
+
+                    </div>
+
+                    <div class="application-progress-message">
+
+                        {% if item.application.status == "Pending" %}
+
+                            <p>Your application is awaiting recruiter review.</p>
+
+                        {% elif item.application.status == "Shortlisted" %}
+
+                            <p>Congratulations! Your application has been shortlisted.</p>
+
+                        {% elif item.application.status == "Selected" %}
+
+                            <p>Congratulations! You have been selected.</p>
+
+                        {% elif item.application.status == "Rejected" %}
+
+                            <p>Unfortunately, your application was not selected.</p>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% else %}
+
+                <div class="no-applications-state">
+
+                    <h2>No Applications Yet</h2>
+
+                    <p>
+                        You haven't applied for any jobs yet.
+                        Explore available opportunities and submit your first application.
+                    </p>
+
+                    <a href="{{ url_for('main.jobs') }}" class="btn">
+                        Browse Jobs →
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+        <div class="applications-back-link">
+            <a href="{{ url_for('main.dashboard') }}">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+    </main>
+
+    <footer class="candidate-dashboard-footer">
+        <p>© 2026 SmartHire. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
