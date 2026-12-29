@@ -76,6 +76,49 @@ smart-recruitment-system/
 
 ## Installation and Setup
 
+## Railway Deployment
+
+Use the Railway MySQL service's **internal** connection values in the SmartHire
+application service. The variable references below assume the database service
+is named `MySQL`; replace that service name if yours is different.
+
+```ini
+DB_HOST=${{MySQL.MYSQLHOST}}
+DB_PORT=${{MySQL.MYSQLPORT}}
+DB_USER=${{MySQL.MYSQLUSER}}
+DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}
+DB_NAME=${{MySQL.MYSQLDATABASE}}
+SECRET_KEY=<a long randomly generated secret>
+```
+
+The application also reads Railway's native `MYSQLHOST`, `MYSQLPORT`,
+`MYSQLUSER`, `MYSQLPASSWORD`, and `MYSQLDATABASE` variables if the corresponding
+`DB_*` variable is missing or blank. A blank port safely falls back to `3306`.
+Generate `SECRET_KEY` with `python -c "import secrets; print(secrets.token_hex(32))"`
+and set it only in Railway's service variables; do not commit the value.
+
+Set the application service start command to:
+
+```bash
+gunicorn run:app --bind 0.0.0.0:$PORT
+```
+
+`run.py` imports all models and calls `db.create_all()` before Gunicorn serves
+requests, creating missing tables on startup. This does not migrate changes to
+existing schemas; use a migration tool before making schema changes after the
+first deployment.
+
+Resume uploads need persistent storage. Add a Railway Volume to the SmartHire
+service mounted at `/data`, then set:
+
+```ini
+UPLOAD_FOLDER=/data/uploads
+```
+
+The app creates the `uploads` directory when a resume is saved. Without a
+mounted volume, uploaded resumes can disappear when Railway replaces the
+service container.
+
 ### 1. Clone the Repository
 
 ```bash

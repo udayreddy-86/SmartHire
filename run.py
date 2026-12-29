@@ -1,5 +1,6 @@
 from app import create_app, db
-from app.models import User
+from app.models import Application, Job, User  # noqa: F401
+import os
 
 app = create_app()
 
@@ -8,4 +9,4 @@ with app.app_context():
 
 if __name__ == "__main__":
     print("SmartHire database initialized!")
-    app.run(debug=True)
+    app.run(debug=os.getenv("FLASK_DEBUG", "").lower() == "true")
