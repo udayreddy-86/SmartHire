@@ -2,6 +2,10 @@
 
 SmartHire is a web-based recruitment management platform developed using Python Flask and MySQL. It connects recruiters and job candidates through a centralized platform where recruiters can manage job postings and applications, while candidates can explore opportunities and track their application status.
 
+## Live Preview
+
+🚀 **Try SmartHire here:** [SmartHire – Live Demo](https://smarthire-production-d97152e7.up.railway.app/)
+
 ## Features
 
 ### Candidate
